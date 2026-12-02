@@ -1,5 +1,9 @@
 # Credits and source origins
 
+## ByteHinge
+
+[Maharajahu](https://github.com/Maharajahu) created ByteHinge (originally named Wormhole) as an independent BLACKFURY project and integrated it into the TensorFold-based runtime. Its lossless GPU representation preserves the original weight values. [ByteHinge measurements](results/blackfury-v1.0.6/bytehinge-measurements.json)
+
 ## Starting point: TensorFold
 
 These experiments start with [TensorFold](https://github.com/ashhart/TensorFold), created by [Ash (@ashhart)](https://github.com/ashhart) and its contributors. Ash's demonstrations of parallel local generation inspired the first fanout experiment.
@@ -8,7 +12,7 @@ All native patches apply to upstream commit [`6e9af930261a88bb28ac0bfb157ce8e57e
 
 The [v1.0.2 release](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/tag/v1.0.2) ships a native source overlay and pinned CUDA build inputs. Earlier variants are distributed as independent patches with source hashes and reconstruction notes in [engine-manifest.json](engine-manifest.json). Upstream licenses and attribution are preserved in [licenses/TensorFold](licenses/TensorFold).
 
-The [v1.0.6 Windows runtime](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/tag/v1.0.6) includes the BLACKFURY ByteHinge profile, the device-code attribution in `DEVICE-NOTICES.md`, and the TensorFold and Zig license notices. The [measured profile](results/blackfury-v1.0.6/runtime-profile.json) identifies the exact executable and grammar library used for this distribution.
+The [v1.0.6 Windows runtime](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/tag/v1.0.6) includes `DEVICE-NOTICES.md` for the distributed device code and the upstream notices for the bundled TensorFold and Zig components. The [measured profile](results/blackfury-v1.0.6/runtime-profile.json) identifies the exact executable and grammar library used for this distribution.
 
 Stage44's inherited SM120 FP8 attention generator is derived from NVIDIA cuDNN/CuTe code. Its retained source carries NVIDIA's Apache-2.0 copyright/license headers under [attention-source](variants/blackfury-stage44/attention-source/). The paired FP4 projection reuses TensorFold's existing FP4 arithmetic body. These origins are distinct from the local dispatch, integration and benchmark work. Installed CUDA/NVTX headers and tools retain their own terms.
 

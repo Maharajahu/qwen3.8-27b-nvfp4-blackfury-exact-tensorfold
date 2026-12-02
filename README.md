@@ -7,7 +7,7 @@
 
 BLACKFURY Exact serves Qwen locally through an OpenAI-compatible API. With the **131,072-token window full**, v1.0.6 streamed the visible SQLite answer at **387.91 tok/s**, up from **351.82 tok/s** in v1.0.2. Full decode, including reasoning, rose from **333.30 to 364.00 tok/s**.
 
-Two changes in v1.0.6 are ByteHinge, which saves VRAM by compressing the embedding table and reusing scale storage, and a fused vocabulary projection for eligible greedy DFlash2 verification steps. Across the two cold 128K prompts and all 12 short-prompt pairs, both releases returned identical token IDs, answer bytes and reasoning bytes. [Per-run measurements and parity evidence](results/blackfury-v1.0.6/README.md)
+Maharajahu created **ByteHinge** for BLACKFURY to reduce VRAM use while preserving the model's original weight values. The v1.0.6 runtime integrates ByteHinge with TensorFold and adds a fused vocabulary projection for eligible greedy DFlash2 verification steps. Across the two cold 128K prompts and all 12 short-prompt pairs, both releases returned identical token IDs, answer bytes and reasoning bytes. [Per-run measurements and parity evidence](results/blackfury-v1.0.6/README.md)
 
 ## Performance at 128K
 
@@ -40,7 +40,7 @@ Across six short prompts, code and prose decode both improved. Fresh prefill fel
 
 ## ByteHinge and native 256K
 
-ByteHinge reduced the token embedding table from 2,425 MiB to 1,748 MiB, saving **677 MiB**. The GPU reconstructed all 248,320 rows byte for byte. Separately, 179 of 192 feed-forward scale banks reused existing storage.
+ByteHinge uses lossless compression in GPU memory. The checkpoint files and every FP4 weight code stay unchanged. On this model, packing the BF16 token embedding table reduced its footprint from 2,425 MiB to 1,748 MiB, saving **677 MiB**. All **248,320 rows** reconstructed on the GPU matched the original BF16 bytes. Separately, 179 of 192 feed-forward scale banks reused existing storage. [ByteHinge measurement data](results/blackfury-v1.0.6/bytehinge-measurements.json)
 
 [![ByteHinge embedding-table compression and storage reuse across feed-forward scale banks.](assets/blackfury-v1.0.6/motion/06-bytehinge.gif)](docs/benchmarks-v1.0.6.md#6-what-bytehinge-compresses)
 
@@ -112,4 +112,4 @@ The final line prints the model's answer. For other clients use base URL `http:/
 
 - [v1.0.2 documentation and Codex CLI recording](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/blob/1640e156704afe7545bf0c2d67b23bebe714ab88/README.md) · [v1.0.1 benchmarks and demos](README-v1.0.1.md)
 - [Historical source variants](engine-manifest.json) · [Twelve-branch experiments](variants/experimental12/README.md) · [Shared-context agent](variants/shared-context/demo/README.md)
-- Built on [TensorFold](https://github.com/ashhart/TensorFold) by Ash and its contributors. [Credits](CREDITS.md) · [License](LICENSE) · [Third-party notices](licenses/TensorFold) · [Support the project](https://buymeacoffee.com/dumitrescup)
+- Built on [TensorFold](https://github.com/ashhart/TensorFold) by Ash and its contributors. [ByteHinge authorship and runtime credits](CREDITS.md) · [Project license](LICENSE) · [Upstream TensorFold notices](licenses/TensorFold) · [Support the project](https://buymeacoffee.com/dumitrescup)

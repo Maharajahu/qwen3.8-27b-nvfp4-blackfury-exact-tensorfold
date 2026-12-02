@@ -1,8 +1,10 @@
 BLACKFURY Exact - TensorFold-based RTX 5090 inference
 Copyright 2026 Maharajahu and contributors
 
-Experimental TensorFold patches and local agent harnesses.
-Based on TensorFold and the work of its contributors:
+ByteHinge was created independently by Maharajahu for BLACKFURY.
+
+The inference runtime and experimental patches build on TensorFold and
+the work of its contributors:
 https://github.com/ashhart/TensorFold
 
 The upstream copyright, license, and third-party notices are preserved in
