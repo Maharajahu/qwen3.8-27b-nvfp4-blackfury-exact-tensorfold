@@ -5,11 +5,13 @@
 
 <p align="center"><img src="assets/blackfury-exact-logo.png" width="470" alt="BLACKFURY Exact"></p>
 
-BLACKFURY Exact serves a local model through an OpenAI-compatible API. With the **131,072-token window full**, v1.0.6 streamed the visible SQLite answer at **387.91 tok/s**, up from **351.82 tok/s** in v1.0.2. Full decode, including reasoning, rose from **333.30 to 364.00 tok/s**. Both releases produced the same 2,048 token IDs on this prompt.
+BLACKFURY Exact serves Qwen locally through an OpenAI-compatible API. With the **131,072-token window full**, v1.0.6 streamed the visible SQLite answer at **387.91 tok/s**, up from **351.82 tok/s** in v1.0.2. Full decode, including reasoning, rose from **333.30 to 364.00 tok/s**.
+
+Two changes in v1.0.6 are ByteHinge, which saves VRAM by compressing the embedding table and reusing scale storage, and a fused vocabulary projection for eligible greedy DFlash2 verification steps. Across the two cold 128K prompts and all 12 short-prompt pairs, both releases returned identical token IDs, answer bytes and reasoning bytes. [Per-run measurements and parity evidence](results/blackfury-v1.0.6/README.md)
 
 ## Performance at 128K
 
-Each cold request processed 129,024 fresh input tokens and generated 2,048 tokens on one stream. The two prompts exercise different workloads. Values are medians across runs.
+With the model already loaded, each cold request processed 129,024 fresh input tokens and generated 2,048 tokens on one stream at temperature 0 and low reasoning effort. Values are medians across runs. [Reproduce the SQLite and prose requests](results/blackfury-v1.0.6/README.md#replay-the-cold-128k-requests)
 
 [![Animated cold 128K comparison of SQLite code and English prose on v1.0.2 and v1.0.6.](assets/blackfury-v1.0.6/motion/01-full-window.gif)](docs/benchmarks-v1.0.6.md#full-window-decode)
 
@@ -42,13 +44,19 @@ ByteHinge reduced the token embedding table from 2,425 MiB to 1,748 MiB, saving 
 
 [![ByteHinge embedding-table compression and storage reuse across feed-forward scale banks.](assets/blackfury-v1.0.6/motion/06-bytehinge.gif)](docs/benchmarks-v1.0.6.md#6-what-bytehinge-compresses)
 
-The default window is 128K. With `--context 262144`, the same executable processed **260,096 fresh input tokens and 2,048 reasoning tokens** in a single stream, leaving **1.31 GiB** free at the lowest sampled point. Two attempts with the full ByteHinge profile disabled stopped at the memory admission check. [Memory measurements and admission budgets](docs/benchmarks-v1.0.6.md#memory-and-context)
+The default window is 128K. With `--context 262144`, temperature 1.0 and xhigh reasoning effort, the same executable processed **260,096 fresh input tokens and 2,048 reasoning tokens** in a single stream, leaving **1.31 GiB** free at the lowest sampled point. Two attempts with the full ByteHinge profile disabled stopped at the memory admission check. [Memory measurements and admission budgets](docs/benchmarks-v1.0.6.md#memory-and-context)
 
 [![Native 256K run on one RTX 5090. Prompt size, generated tokens and available VRAM with ByteHinge.](assets/blackfury-v1.0.6/motion/07-native-256k.gif)](docs/benchmarks-v1.0.6.md#7-filling-the-native-256k-window)
 
 ## OMP agent session
 
-At 64K, the agent built TraceLens, an offline timeline debugger, and tested it in Chromium. During generation, median delivery was **388.21 tok/s across 299 code samples** and **209.79 tok/s across 16 prose samples**. Each sample covered 0.45–1.4 seconds of client output.
+In Oh My Pi (OMP), the agent built TraceLens, an offline timeline debugger, and tested it in Chromium. The coding video replays the recorded terminal, telemetry and browser activity at original speed. The walkthrough shows the finished application.
+
+| [Full coding session · 34:17 · MP4](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/tracelens-omp-64k-coding-1080p60.mp4) | [Interactive demo · 0:30 · MP4](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/tracelens-interactive-demo-1080p60.mp4) |
+|:---:|:---:|
+| [![OMP terminal and live decode telemetry](assets/blackfury-v1.0.6/tracelens-coding.jpg)](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/tracelens-omp-64k-coding-1080p60.mp4) | [![TraceLens timeline and selected job in the inspector](assets/blackfury-v1.0.6/tracelens-demo.jpg)](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/tracelens-interactive-demo-1080p60.mp4) |
+
+Across **113 foreground requests**, the agent generated **178,476 tokens**, filled its **64K context** and compacted it **13 times**. The engine averaged **256.90 tok/s native decode** and **3,219.71 tok/s fresh prefill**, each weighted by time in that phase. On the client, median visible delivery was **388.21 tok/s across 299 code samples** and **209.79 tok/s across 16 prose samples**. Each sample spanned 0.45–1.4 seconds.
 
 [![Distribution of code and prose streaming speeds during the TraceLens build.](assets/blackfury-v1.0.6/motion/08-omp-streaming.gif)](docs/benchmarks-v1.0.6.md#8-code-and-prose-during-the-tracelens-build)
 
@@ -56,7 +64,7 @@ At 64K, the agent built TraceLens, an offline timeline debugger, and tested it i
 
 ## Run on Windows
 
-Use Windows x64, an RTX 5090 with 32 GB VRAM, a compatible NVIDIA driver and Python 3.11 or later.
+Use Windows x64, an RTX 5090 with 32 GB VRAM, a compatible NVIDIA driver and Python 3.11 or later. The first-install commands for downloading the checkpoints also use Git.
 
 1. Download the [Windows runtime ZIP](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/blackfury-exact-v1.0.6-windows-x64-sm120a.zip). Compare its SHA-256 with [SHA256SUMS.txt](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/SHA256SUMS.txt), then extract the entire archive.
 2. Download the pinned [target and drafter checkpoints](models-manifest.json). The first-install instructions below automate the download and verify the file hashes.
@@ -65,6 +73,8 @@ Use Windows x64, an RTX 5090 with 32 GB VRAM, a compatible NVIDIA driver and Pyt
 ```powershell
 python launch.py --model-path 'C:\models\Qwen3.8-27B-NVFP4' --drafter-path 'C:\models\Qwen3.8-27B-DFlash2'
 ```
+
+To verify the runtime binaries and both configuration paths before loading the model, append `--check` to that command.
 
 <details>
 <summary>First install: fetch and verify both checkpoints (about 24 GiB)</summary>
@@ -82,7 +92,21 @@ $models = (Resolve-Path '.\model-setup\.runtime\models').Path
 
 </details>
 
-Check readiness with `Invoke-RestMethod http://127.0.0.1:18830/health`. Set your client’s base URL to `http://127.0.0.1:18830/v1` and its model ID to **`blackfury-beta`**. The release profile uses temperature 1.0, low reasoning, FP8 KV and one stream. The deterministic comparisons above set temperature 0 in the request. [Exact runtime settings](results/blackfury-v1.0.6/runtime-profile.json)
+Leave the server running. Open a **second PowerShell window** and send a first request once the health endpoint reports ready.
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:18830/health
+$body = @{
+    model = 'blackfury-beta'
+    messages = @(@{ role = 'user'; content = 'Reply with exactly the word ready.' })
+    temperature = 0
+    stream = $false
+} | ConvertTo-Json -Depth 5
+$reply = Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:18830/v1/chat/completions' -ContentType 'application/json' -Body $body
+$reply.choices[0].message.content
+```
+
+The final line prints the model's answer. For other clients use base URL `http://127.0.0.1:18830/v1` and model ID **`blackfury-beta`**. The release defaults are temperature 1.0, low reasoning effort, FP8 KV and one stream. [Exact runtime settings](results/blackfury-v1.0.6/runtime-profile.json)
 
 ## Project and previous releases
 
