@@ -1,0 +1,246 @@
+{
+  "switch": "TF_LAB_W10_GREEDY_HEAD",
+  "comparand": "Same v1.0.6 executable and ByteHinge profile. Only the fused greedy verification head changes.",
+  "runs": [
+    {
+      "case": "sqlite",
+      "on": false,
+      "repeat": 1,
+      "prefill_tps": 2795.371724631715,
+      "decode_all_tps": 364.0032023035019,
+      "visible_tps": 387.63070651999107,
+      "visible_tokens": 1639,
+      "native_ttft_s": 46.1919071,
+      "optimized_windows": 0,
+      "counts": {
+        "accepted": 1729,
+        "proposed": 2826,
+        "rounds": 319,
+        "widths": {
+          "1": 5,
+          "10": 314
+        }
+      },
+      "parity": {
+        "request": true,
+        "ids": true,
+        "id_hash": true,
+        "text": true,
+        "reasoning": true,
+        "finish": true,
+        "d2": true,
+        "widths": true
+      }
+    },
+    {
+      "case": "sqlite",
+      "on": false,
+      "repeat": 2,
+      "prefill_tps": 2795.758165046564,
+      "decode_all_tps": 364.0023802590431,
+      "visible_tps": 387.59033645300593,
+      "visible_tokens": 1639,
+      "native_ttft_s": 46.1865995,
+      "optimized_windows": 0,
+      "counts": {
+        "accepted": 1729,
+        "proposed": 2826,
+        "rounds": 319,
+        "widths": {
+          "1": 5,
+          "10": 314
+        }
+      },
+      "parity": {
+        "request": true,
+        "ids": true,
+        "id_hash": true,
+        "text": true,
+        "reasoning": true,
+        "finish": true,
+        "d2": true,
+        "widths": true
+      }
+    },
+    {
+      "case": "sqlite",
+      "on": true,
+      "repeat": 1,
+      "prefill_tps": 2804.0977982570685,
+      "decode_all_tps": 364.3103110158237,
+      "visible_tps": 387.94368544134215,
+      "visible_tokens": 1639,
+      "native_ttft_s": 46.0494257,
+      "optimized_windows": 314,
+      "counts": {
+        "accepted": 1729,
+        "proposed": 2826,
+        "rounds": 319,
+        "widths": {
+          "1": 5,
+          "10": 314
+        }
+      },
+      "parity": {
+        "request": true,
+        "ids": true,
+        "id_hash": true,
+        "text": true,
+        "reasoning": true,
+        "finish": true,
+        "d2": true,
+        "widths": true
+      }
+    },
+    {
+      "case": "sqlite",
+      "on": true,
+      "repeat": 2,
+      "prefill_tps": 2793.7337727658182,
+      "decode_all_tps": 363.6900005219938,
+      "visible_tps": 387.8706620074226,
+      "visible_tokens": 1639,
+      "native_ttft_s": 46.2199262,
+      "optimized_windows": 314,
+      "counts": {
+        "accepted": 1729,
+        "proposed": 2826,
+        "rounds": 319,
+        "widths": {
+          "1": 5,
+          "10": 314
+        }
+      },
+      "parity": {
+        "request": true,
+        "ids": true,
+        "id_hash": true,
+        "text": true,
+        "reasoning": true,
+        "finish": true,
+        "d2": true,
+        "widths": true
+      }
+    },
+    {
+      "case": "prose",
+      "on": false,
+      "repeat": 1,
+      "prefill_tps": 2790.93366289816,
+      "decode_all_tps": 190.32798197435017,
+      "visible_tps": 173.308718816106,
+      "visible_tokens": 1284,
+      "native_ttft_s": 46.2884314,
+      "optimized_windows": 0,
+      "counts": {
+        "accepted": 1438,
+        "proposed": 5427,
+        "rounds": 609,
+        "widths": {
+          "1": 6,
+          "10": 603
+        }
+      },
+      "parity": {
+        "request": true,
+        "ids": true,
+        "id_hash": true,
+        "text": true,
+        "reasoning": true,
+        "finish": true,
+        "d2": true,
+        "widths": true
+      }
+    },
+    {
+      "case": "prose",
+      "on": false,
+      "repeat": 2,
+      "prefill_tps": 2787.9330236170167,
+      "decode_all_tps": 190.2469435067324,
+      "visible_tps": 173.17888977387557,
+      "visible_tokens": 1284,
+      "native_ttft_s": 46.3425576,
+      "optimized_windows": 0,
+      "counts": {
+        "accepted": 1438,
+        "proposed": 5427,
+        "rounds": 609,
+        "widths": {
+          "1": 6,
+          "10": 603
+        }
+      },
+      "parity": {
+        "request": true,
+        "ids": true,
+        "id_hash": true,
+        "text": true,
+        "reasoning": true,
+        "finish": true,
+        "d2": true,
+        "widths": true
+      }
+    },
+    {
+      "case": "prose",
+      "on": true,
+      "repeat": 1,
+      "prefill_tps": 2787.9013671853268,
+      "decode_all_tps": 190.50381567881954,
+      "visible_tps": 173.47849430070454,
+      "visible_tokens": 1284,
+      "native_ttft_s": 46.3401584,
+      "optimized_windows": 603,
+      "counts": {
+        "accepted": 1438,
+        "proposed": 5427,
+        "rounds": 609,
+        "widths": {
+          "1": 6,
+          "10": 603
+        }
+      },
+      "parity": {
+        "request": true,
+        "ids": true,
+        "id_hash": true,
+        "text": true,
+        "reasoning": true,
+        "finish": true,
+        "d2": true,
+        "widths": true
+      }
+    },
+    {
+      "case": "prose",
+      "on": true,
+      "repeat": 2,
+      "prefill_tps": 2788.069398466723,
+      "decode_all_tps": 190.5481845067924,
+      "visible_tps": 173.533859185977,
+      "visible_tokens": 1284,
+      "native_ttft_s": 46.3358901,
+      "optimized_windows": 603,
+      "counts": {
+        "accepted": 1438,
+        "proposed": 5427,
+        "rounds": 609,
+        "widths": {
+          "1": 6,
+          "10": 603
+        }
+      },
+      "parity": {
+        "request": true,
+        "ids": true,
+        "id_hash": true,
+        "text": true,
+        "reasoning": true,
+        "finish": true,
+        "d2": true,
+        "widths": true
+      }
+    }
+  ]
+}

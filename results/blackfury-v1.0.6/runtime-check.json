@@ -1,0 +1,16 @@
+{
+  "native_sha": "688363ede68abc059566fd0ebcbbd56d6590a32911765b8ae498438c12e4f7f1",
+  "tuning_keys": 83,
+  "local_package_checksums": "pass",
+  "context": 131072,
+  "health_http": 200,
+  "text": {
+    "content": "ready",
+    "finish_reason": "stop"
+  },
+  "schema": {
+    "content": "{\n  \"status\": \"ready\"\n}",
+    "finish_reason": "stop"
+  },
+  "success": true
+}

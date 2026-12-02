@@ -1,0 +1,33 @@
+{
+  "model": "Qwen3.8-27B NVFP4",
+  "engine_sha256": "688363ede68abc059566fd0ebcbbd56d6590a32911765b8ae498438c12e4f7f1",
+  "source_log_sha256": "f178c6363119c51adbbe80da77973bd92d4a7fa02900571335c69b0bd3410f7f",
+  "embedding_table": {
+    "rows_verified_on_device": 248320,
+    "original_bytes": 2542796800,
+    "packed_bytes_including_directory": 1832907264,
+    "saved_bytes": 709889536,
+    "percent_smaller": 27.917666720360824,
+    "rows_3bit_exponent": 244775,
+    "rows_4bit_exponent": 3545,
+    "raw_rows": 0,
+    "explicit_exceptions": 19746942
+  },
+  "ffn_scale_banks": {
+    "gate_up_shared": 128,
+    "down_shared": 51,
+    "down_original": 13,
+    "total": 192
+  },
+  "single_stream_256k": {
+    "reserve_gib": 0.5,
+    "stream_budget_gib_off": 8.44,
+    "stream_budget_gib_on": 8.7,
+    "stream_required_gib": 8.57,
+    "rounding": "Startup planner values rounded by the engine.",
+    "on_completed": 1,
+    "off_rejected": 2,
+    "min_free_gib_on": 1.314453125,
+    "scope": "Full ByteHinge profile on/off including related projection and storage paths. Per-component memory counters are separate from the stream budget."
+  }
+}

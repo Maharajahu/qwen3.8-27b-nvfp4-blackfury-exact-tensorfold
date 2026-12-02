@@ -1,0 +1,78 @@
+{
+  "environment": "Single RTX 5090, Windows x64, Qwen3.8-27B NVFP4 with DFlash2 and FP8 KV",
+  "engine_sha256": "688363ede68abc059566fd0ebcbbd56d6590a32911765b8ae498438c12e4f7f1",
+  "omp_64k": {
+    "context_limit": 65536,
+    "peak_sequence": 65536,
+    "compactions": 13,
+    "decode_weighted": 256.8950746119887,
+    "prefill_fresh_weighted": 3219.713276752674,
+    "first_ttft_s": 5.114145,
+    "output_tokens_per_decode_second_including_first": 257.0578277807017,
+    "native_decode_formula": "Sum of generated tokens minus one per foreground request, divided by the sum of native decode seconds."
+  },
+  "streamed_output": {
+    "prose": {
+      "samples": 16,
+      "median_tokens_per_second": 209.78830647496346
+    },
+    "code": {
+      "samples": 299,
+      "median_tokens_per_second": 388.2099209202013
+    }
+  },
+  "deterministic_128k": {
+    "sqlite": {
+      "visible_tps": {
+        "off": 387.6105214864985,
+        "on": 387.90717372438235,
+        "paired_differences": [
+          0.31297892135108896,
+          0.2803255544166632
+        ]
+      },
+      "decode_all_tps": {
+        "off": 364.0027912812725,
+        "on": 364.0001557689087,
+        "paired_differences": [
+          0.30710871232179215,
+          -0.312379737049298
+        ]
+      },
+      "prefill_tps": {
+        "off": 2795.5649448391396,
+        "on": 2798.9157855114436,
+        "paired_differences": [
+          8.726073625353365,
+          -2.024392280745815
+        ]
+      }
+    },
+    "prose": {
+      "visible_tps": {
+        "off": 173.24380429499078,
+        "on": 173.50617674334077,
+        "paired_differences": [
+          0.16977548459854575,
+          0.35496941210143973
+        ]
+      },
+      "decode_all_tps": {
+        "off": 190.2874627405413,
+        "on": 190.526000092806,
+        "paired_differences": [
+          0.17583370446936897,
+          0.30124100006000276
+        ]
+      },
+      "prefill_tps": {
+        "off": 2789.4333432575886,
+        "on": 2787.9853828260248,
+        "paired_differences": [
+          -3.0322957128332746,
+          0.13637484970649894
+        ]
+      }
+    }
+  }
+}

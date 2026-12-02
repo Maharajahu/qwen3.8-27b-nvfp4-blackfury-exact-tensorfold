@@ -1,0 +1,145 @@
+{
+  "model": "Qwen3.8-27B-NVFP4",
+  "device": "RTX 5090",
+  "engine_sha256": "688363ede68abc059566fd0ebcbbd56d6590a32911765b8ae498438c12e4f7f1",
+  "context_tokens": 262144,
+  "lanes": 1,
+  "draft": "DFlash2",
+  "kv": "fp8",
+  "reserve_gib": 0.5,
+  "temperature": 1.0,
+  "reasoning": "xhigh",
+  "request_sha256": "362002fb927932b2b54cac1c4574e1843c6fbfb4b9850ed19a76062d60c74c61",
+  "prompt_ids_sha256": "d7909ed8230835beae9c9a1eacc4a35997e5545c0fe6d5bb00ab3b8f01abb88f",
+  "changed_switches": {
+    "TF_LAB_BYTEHINGE_ACT_ONLY": [
+      "1",
+      "0"
+    ],
+    "TF_LAB_BYTEHINGE_OUT_LEAD": [
+      "1",
+      "0"
+    ],
+    "TF_LAB_CODEC_WORKSPACE": [
+      "1",
+      "0"
+    ],
+    "TF_LAB_DOWN_SCALE_ALIAS": [
+      "1",
+      "0"
+    ],
+    "TF_LAB_EMBED_CODEC": [
+      "2",
+      "0"
+    ],
+    "TF_LAB_FFN_BORROW_PREFILL": [
+      "1",
+      "0"
+    ],
+    "TF_LAB_FFN_PAIR_SCOPE": [
+      "2",
+      "0"
+    ],
+    "TF_LAB_GU_SCALE_ALIAS": [
+      "1",
+      "0"
+    ],
+    "TF_LAB_OUT_ALIAS": [
+      "1",
+      "0"
+    ],
+    "TF_LAB_OUT_ALIAS_W1": [
+      "1",
+      "0"
+    ],
+    "TF_LAB_WH_COMPACT_BANKS": [
+      "1",
+      "0"
+    ],
+    "TF_LAB_WORMHOLE_DOWN_SCALE_PREFETCH": [
+      "1",
+      "0"
+    ],
+    "TF_LAB_WORMHOLE_FFN_CLUSTER": [
+      "1",
+      "0"
+    ],
+    "TF_LAB_WORMHOLE_FP8_OUT": [
+      "1",
+      "0"
+    ],
+    "TF_LAB_WORMHOLE_GU": [
+      "2",
+      "0"
+    ],
+    "TF_LAB_WORMHOLE_MODEL": [
+      "1",
+      "0"
+    ],
+    "TF_LAB_WORMHOLE_ORDERED_PV": [
+      "1",
+      "0"
+    ],
+    "TF_LAB_WORMHOLE_PROJECTIONS": [
+      "7",
+      "0"
+    ],
+    "TF_LAB_WORMHOLE_SCALE6": [
+      "1",
+      "0"
+    ],
+    "TF_LAB_WORMHOLE_WEIGHT_CENSUS": [
+      "1",
+      "0"
+    ],
+    "TF_LAB_WORMHOLE_WEIGHT_PATHS": [
+      "3",
+      "0"
+    ]
+  },
+  "compared": "Capacity under identical admission/reserve policy; speed delta and output parity undefined because OFF produced no tokens.",
+  "on": {
+    "usage": {
+      "prompt_tokens": 260096,
+      "completion_tokens": 2048,
+      "total_tokens": 262144,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2048
+      }
+    },
+    "finish": "length",
+    "engine": {
+      "seconds": 15.8230105,
+      "tokens_per_second": 129.36855473868263,
+      "prefill_seconds": 155.5328936,
+      "time_to_first_token": 155.5433553,
+      "drafts": true
+    },
+    "driver_free_mib_min": 1346,
+    "sample_count": 671,
+    "prefill_tps": 1672.2893400859355
+  },
+  "off_attempts": [
+    {
+      "window_tokens": 262144,
+      "required_kv_state_gib": 8.57,
+      "available_budget_gib": 8.44,
+      "exit_code": 1,
+      "request_submitted": false,
+      "native_message": "tensorfold: the CUDA memory budget fits no stream beside the model: one at a 262144-token window takes 8.57 GiB of KV pages and state runs, and the budget leaves 8.44 GiB",
+      "log_sha256": "02b2e282e2dfc3160c226995fe4356376f51b80c10fefc711fa961d3c6161428"
+    },
+    {
+      "window_tokens": 262144,
+      "required_kv_state_gib": 8.57,
+      "available_budget_gib": 8.44,
+      "exit_code": 1,
+      "request_submitted": false,
+      "native_message": "tensorfold: the CUDA memory budget fits no stream beside the model: one at a 262144-token window takes 8.57 GiB of KV pages and state runs, and the budget leaves 8.44 GiB",
+      "log_sha256": "02b2e282e2dfc3160c226995fe4356376f51b80c10fefc711fa961d3c6161428"
+    }
+  ]
+}

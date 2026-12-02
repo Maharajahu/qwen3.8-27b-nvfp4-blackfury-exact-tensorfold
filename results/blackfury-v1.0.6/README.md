@@ -1,0 +1,50 @@
+# v1.0.6 measurement files
+
+[Benchmark guide and animated charts](../../docs/benchmarks-v1.0.6.md) · [Installation](../../README.md#run-on-windows) · [Checkpoints and revisions](../../models-manifest.json)
+
+From the repository root, run `python scripts/verify_v106_results.py` to recompute the main statistics from these files using the Python standard library. This checks the published summaries against the individual runs and timestamps without starting the model.
+
+## Release comparison
+
+| File | Contents | Figures |
+|---|---|---|
+| [full-window-comparison.json](full-window-comparison.json) | Cold SQLite and prose requests for v1.0.2 and v1.0.6. Per-run native decode, fresh prefill, time to first token, timed visible tokens, delivery duration, output signatures and medians. | 1, 2, 4, 5 |
+| [verified-benchmarks.json](verified-benchmarks.json) | All 12 short-prompt pairs, time-weighted rates by workload, measured executable identities, 64K session summary and native 256K summary. | 3, 4, 7, 9 |
+| [runtime-benchmarks.json](runtime-benchmarks.json) | Benchmark snapshot included in the Windows runtime ZIP, including v1.0.6 output rates and the isolated verification-head comparison. | 1, 5, 8 |
+| [verification-head.json](verification-head.json) | Two repeats per prompt and switch setting, on the same v1.0.6 executable. `on` enables the fused W10 greedy verification head. Both settings use the ByteHinge profile. | Engineering detail |
+
+The full-window SQLite input is the [archived request template](../blackfury-stage44/request-template.json). Each request contains 129,024 fresh input tokens and asks for 2,048 generated tokens at temperature 0, seed 42 and low reasoning effort. The prose workload uses a literary reference followed by an English essay prompt. Each workload's normalized request digest excludes only the model routing name. Output signatures record SHA-256 of comma-separated decimal token IDs and of the UTF-8 answer and reasoning. The per-workload medians describe separate cold runs on the same machine.
+
+The [six short-prompt fixtures](../blackfury-v1.0.2/prose-code-prompts.json) cover three code and three prose tasks, with 1,024 generated tokens per request. Totals and timings in `short_prompt_runs` reproduce the weighted rates. [Previous release results](../blackfury-v1.0.2/prose-code-comparison.json)
+
+## Memory and runtime
+
+| File | Contents | Figures |
+|---|---|---|
+| [bytehinge-measurements.json](bytehinge-measurements.json) | Embedding bytes before and after packing, verified row counts, scale-bank counts and rounded stream-admission budgets. | 6, 7 |
+| [native-256k.json](native-256k.json) | One full 256K request, both rejected control starts, cache settings, request hashes, VRAM sampling and the exact profile switches compared. | 7 |
+| [native-256k-vram.csv](native-256k-vram.csv) | 671 driver samples of free VRAM in GiB, timed from the first sample in the 256K run. | 7, animation |
+| [visible-answer-chunks.csv](visible-answer-chunks.csv) | Client delivery timestamps and cumulative timed answer tokens for each prompt’s first v1.0.6 run. Each series starts at the first visible chunk. | 5, animation |
+| [runtime-profile.json](runtime-profile.json) | Packaged configuration, binary and grammar checksums, CUDA settings, context and serving defaults. | All |
+| [runtime-check.json](runtime-check.json) | Package verification and observed 128K server health, plain-text and JSON Schema responses. | Runtime validation |
+
+## OMP session
+
+All elapsed times use seconds relative to the same session-telemetry origin. Rates use tokens per second. The CSVs contain numeric telemetry and output categories.
+
+| File | Rows | Contents |
+|---|---:|---|
+| [omp-windows.csv](omp-windows.csv) | 315 | Observed delivery windows with request ID, workload type and rate, used in figure 8. Native-buffered estimates are excluded. |
+| [omp-requests.csv](omp-requests.csv) | 113 | Foreground model requests with input, cached and generated tokens, peak sequence length and phase durations, used in figure 9. |
+| [omp-compactions.csv](omp-compactions.csv) | 13 | Compaction timestamps for the markers in figure 9. |
+
+Across the foreground requests, native decode equals `sum(output_tokens - 1) / sum(decode_seconds)`. Fresh prefill equals `sum(prompt_tokens - cached_tokens) / sum(prefill_seconds)`. Code and prose values in figure 8 are medians within each observed window type.
+
+## Executable identities
+
+| Windows build | SHA-256 of `tensorfold-native.exe` |
+|---|---|
+| v1.0.2 | `0742736bdb430e5a4d25cc300beee759a79278b62d406a2fc9331972ea98a5bf` |
+| v1.0.6 | `688363ede68abc059566fd0ebcbbd56d6590a32911765b8ae498438c12e4f7f1` |
+
+The ZIP checksum covers the complete distributed archive. The executable checksum above covers the file inside it. [Release checksums](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/SHA256SUMS.txt)
