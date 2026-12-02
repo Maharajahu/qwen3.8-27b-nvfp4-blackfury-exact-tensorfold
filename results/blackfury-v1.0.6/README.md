@@ -44,7 +44,7 @@ The generated `prose-128k.json` is **511,381 bytes**. Its file SHA-256 is `f8a18
 
 | File | Contents | Figures |
 |---|---|---|
-| [bytehinge-measurements.json](bytehinge-measurements.json) | Embedding bytes before and after packing, verified row counts, scale-bank counts and rounded stream-admission budgets. | 6, 7 |
+| [bytehinge-measurements.json](bytehinge-measurements.json) | BF16 embedding bytes before and after packing, rows verified on the GPU, feed-forward scale banks shared between prefill and decode, and rounded stream-admission budgets. | 6, 7 |
 | [native-256k.json](native-256k.json) | One full 256K request, both rejected control starts, cache settings, request hashes, VRAM sampling and the exact profile switches compared. | 7 |
 | [native-256k-vram.csv](native-256k-vram.csv) | 671 driver samples of free VRAM in GiB, timed from the first sample in the 256K run. | 7, animation |
 | [visible-answer-chunks.csv](visible-answer-chunks.csv) | Client delivery timestamps and cumulative timed answer tokens for each prompt’s first v1.0.6 run. Each series starts at the first visible chunk. | 5, animation |

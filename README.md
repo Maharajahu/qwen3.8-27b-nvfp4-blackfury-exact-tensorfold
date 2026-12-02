@@ -7,7 +7,7 @@
 
 BLACKFURY Exact serves Qwen locally through an OpenAI-compatible API. With the **131,072-token window full**, v1.0.6 streamed the visible SQLite answer at **387.91 tok/s**, up from **351.82 tok/s** in v1.0.2. Full decode, including reasoning, rose from **333.30 to 364.00 tok/s**.
 
-Maharajahu created **ByteHinge** for BLACKFURY to reduce VRAM use while preserving the model's original weight values. The v1.0.6 runtime integrates ByteHinge with TensorFold and adds a fused vocabulary projection for eligible greedy DFlash2 verification steps. Across the two cold 128K prompts and all 12 short-prompt pairs, both releases returned identical token IDs, answer bytes and reasoning bytes. [Per-run measurements and parity evidence](results/blackfury-v1.0.6/README.md)
+I built BLACKFURY Exact on TensorFold and developed **ByteHinge** to fit more of Qwen's working data in GPU memory. In v1.0.6, ByteHinge packs the token embeddings and lets prefill and decode share storage for the feed-forward scales. The release also includes a fused vocabulary projection for eligible greedy DFlash2 verification steps. On the two cold 128K prompts and all 12 short-prompt pairs, v1.0.2 and v1.0.6 produced identical token IDs, answer bytes and reasoning bytes. [Per-run measurements and parity evidence](results/blackfury-v1.0.6/README.md)
 
 ## Performance at 128K
 
@@ -40,7 +40,9 @@ Across six short prompts, code and prose decode both improved. Fresh prefill fel
 
 ## ByteHinge and native 256K
 
-ByteHinge uses lossless compression in GPU memory. The checkpoint files and every FP4 weight code stay unchanged. On this model, packing the BF16 token embedding table reduced its footprint from 2,425 MiB to 1,748 MiB, saving **677 MiB**. All **248,320 rows** reconstructed on the GPU matched the original BF16 bytes. Separately, 179 of 192 feed-forward scale banks reused existing storage. [ByteHinge measurement data](results/blackfury-v1.0.6/bytehinge-measurements.json)
+I keep the BF16 token embedding table packed in VRAM and reconstruct only the rows a lookup requests. On Qwen3.8-27B NVFP4 the table went from 2,425 MiB to 1,748 MiB, saving **677 MiB** including the row directory. I checked all **248,320 rows** against the original BF16 bytes. The checkpoint and its FP4 weight codes stay unchanged.
+
+In the feed-forward layers, prefill and decode reuse the same GPU addresses for all 128 gate/up scale banks and 51 of the 64 down banks. The remaining 13 down banks keep their original layout. Reusing those addresses avoids a second set of buffers for the packed scales. [Memory breakdown](docs/benchmarks-v1.0.6.md#6-what-bytehinge-compresses) · [Measured bank counts and embedding sizes](results/blackfury-v1.0.6/bytehinge-measurements.json)
 
 [![ByteHinge embedding-table compression and storage reuse across feed-forward scale banks.](assets/blackfury-v1.0.6/motion/06-bytehinge.gif)](docs/benchmarks-v1.0.6.md#6-what-bytehinge-compresses)
 

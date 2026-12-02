@@ -63,7 +63,10 @@ For the SQLite answer, 1,639 token intervals arrived between the first and last 
 
 ### 6. What ByteHinge compresses
 
-ByteHinge is BLACKFURY's lossless GPU storage technology, created by Maharajahu. It preserves the checkpoint files and the model's original FP4 weight codes. The BF16 embedding table originally occupied **2,425 MiB**. Including its row directory, the ByteHinge representation uses **1,748 MiB**, a **27.9%** reduction. All 248,320 rows matched byte for byte after reconstruction on the GPU. In the feed-forward layers, 128 gate/up and 51 down-projection scale banks reused existing storage. The other 13 down banks kept their original representation.
+I measured two changes to GPU memory use in v1.0.6.
+
+- **Token embeddings.** ByteHinge stores each BF16 value's sign and mantissa, packs common exponents into three or four bits, and keeps the original bits for exceptions. It reconstructs the selected rows during lookup. The table occupied **1,748 MiB** including its row directory, down from **2,425 MiB**. All 248,320 rows matched the checkpoint byte for byte on the GPU.
+- **Feed-forward scales.** Prefill and decode reuse the same addresses for 128 gate/up and 51 down scale banks. At 4,177,920 bytes per packed bank, this eliminates **713.2 MiB of duplicate scale buffers**. The remaining 13 down banks use the original representation. This figure counts allocations the engine avoided. The 677 MiB embedding saving above comes from the measured difference in table size.
 
 ![Embedding-table compression and storage reuse across feed-forward scale banks.](../assets/blackfury-v1.0.6/motion/06-bytehinge.gif)
 
