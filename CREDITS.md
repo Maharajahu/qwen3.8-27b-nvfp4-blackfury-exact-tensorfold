@@ -2,7 +2,7 @@
 
 ## ByteHinge
 
-[Maharajahu](https://github.com/Maharajahu)I build from scratch ByteHinge as an independent BLACKFURY project and integrated it into the TensorFold-based runtime. Its lossless GPU representation preserves the original weight values. [ByteHinge measurements](results/blackfury-v1.0.6/bytehinge-measurements.json)
+[Maharajahu](https://github.com/Maharajahu) I build from scratch ByteHinge as an independent BLACKFURY project and integrated it into the TensorFold-based runtime. Its lossless GPU representation preserves the original weight values. [ByteHinge measurements](results/blackfury-v1.0.6/bytehinge-measurements.json)
 
 ## Starting point: TensorFold
 
