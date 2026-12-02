@@ -17,6 +17,8 @@ The two full-window workloads each contain 129,024 fresh input tokens and reques
 
 The [six short-prompt fixtures](../blackfury-v1.0.2/prose-code-prompts.json) cover three code and three prose tasks, with 1,024 generated tokens per request. Totals and timings in `short_prompt_runs` reproduce the weighted rates. [Previous release results](../blackfury-v1.0.2/prose-code-comparison.json)
 
+For the separate upstream comparison, [four cold SQLite run records](tensorfold-137-sqlite-runs.json) give the build hashes, settings, per-run timings and output hashes for TensorFold v1.3.7 and BLACKFURY Exact v1.0.6. [TensorFold issue #6073](https://github.com/ashhart/TensorFold/issues/6073) explains the differences in serving configuration and output.
+
 ### Replay the cold 128K requests
 
 Run these commands from the root of a checkout of the current `main` branch. The SQLite command sets the archived request's model ID to the one accepted by the release. The prose generator downloads three pinned books from the [PG-19 test set](https://github.com/google-deepmind/pg19), verifies their hashes, rebuilds the original literary excerpts and essay prompt, and checks the request against the published benchmark digest.
@@ -70,4 +72,4 @@ Across the foreground requests, native decode equals `sum(output_tokens - 1) / s
 | v1.0.2 | `0742736bdb430e5a4d25cc300beee759a79278b62d406a2fc9331972ea98a5bf` |
 | v1.0.6 | `688363ede68abc059566fd0ebcbbd56d6590a32911765b8ae498438c12e4f7f1` |
 
-The ZIP checksum covers the complete distributed archive. The executable checksum above covers the file inside it. [Release checksums](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/SHA256SUMS.txt)
+The ZIP checksum covers the complete distributed archive. The executable checksum above covers the file inside it. [Release checksums](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/SHA256SUMS-credits.txt)

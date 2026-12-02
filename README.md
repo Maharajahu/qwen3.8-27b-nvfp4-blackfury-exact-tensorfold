@@ -1,7 +1,7 @@
 <h1 align="center">BLACKFURY Exact v1.0.6</h1>
 <p align="center"><strong>Qwen3.8-27B NVFP4 on one RTX 5090</strong><br>Windows x64 · TensorFold CUDA · DFlash2 · ByteHinge</p>
 
-<p align="center"><a href="https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/blackfury-exact-v1.0.6-windows-x64-sm120a.zip"><strong>Download Windows runtime</strong></a> · <a href="#run-on-windows">Quickstart</a> · <a href="#performance-at-128k">Benchmarks</a> · <a href="#bytehinge-and-native-256k">ByteHinge and 256K</a> · <a href="#omp-agent-session">OMP session</a> · <a href="results/blackfury-v1.0.6/README.md">Measurement data</a> · <a href="https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/tag/v1.0.6">Release notes</a></p>
+<p align="center"><a href="https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/blackfury-exact-v1.0.6-windows-x64-sm120a-credits.zip"><strong>Download Windows runtime</strong></a> · <a href="#run-on-windows">Quickstart</a> · <a href="#performance-at-128k">Benchmarks</a> · <a href="#bytehinge-and-native-256k">ByteHinge and 256K</a> · <a href="#omp-agent-session">OMP session</a> · <a href="results/blackfury-v1.0.6/README.md">Measurement data</a> · <a href="https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/tag/v1.0.6">Release notes</a></p>
 
 <p align="center"><img src="assets/blackfury-exact-logo.png" width="470" alt="BLACKFURY Exact"></p>
 
@@ -68,7 +68,7 @@ Across **113 foreground requests**, the agent generated **178,476 tokens**, fill
 
 Use Windows x64, an RTX 5090 with 32 GB VRAM, a compatible NVIDIA driver and Python 3.11 or later. The first-install commands for downloading the checkpoints also use Git.
 
-1. Download the [Windows runtime ZIP](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/blackfury-exact-v1.0.6-windows-x64-sm120a.zip). Compare its SHA-256 with [SHA256SUMS.txt](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/SHA256SUMS.txt), then extract the entire archive.
+1. Download the [Windows runtime ZIP](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/blackfury-exact-v1.0.6-windows-x64-sm120a-credits.zip). Compare its SHA-256 with [SHA256SUMS-credits.txt](https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/SHA256SUMS-credits.txt), then extract the entire archive.
 2. Download the pinned [target and drafter checkpoints](models-manifest.json). The first-install instructions below automate the download and verify the file hashes.
 3. Open PowerShell in the extracted directory containing `launch.py`. Point it at the two checkpoint directories.
 

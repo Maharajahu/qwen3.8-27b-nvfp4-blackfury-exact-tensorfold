@@ -4,7 +4,7 @@
 
 I built ByteHinge from scratch for BLACKFURY. I started with a lossless archive for Qwen's feed-forward scale banks. In BLACKFURY Exact v1.0.6 I integrated in-place scale storage across prefill and decode, and a separate lossless codec for the BF16 token embeddings. [ByteHinge measurements](results/blackfury-v1.0.6/bytehinge-measurements.json)
 
-I license my ByteHinge contributions under Apache-2.0. Copyright 2026 Maharajahu. The TensorFold components retain their own attribution and license notices. [License](LICENSE) · [Component notices](licenses/TensorFold)
+I license my ByteHinge contributions under Apache-2.0. Copyright 2026 Maharajahu. The TensorFold components retain their own attribution and license notices. [License](LICENSE) · [Component notices](licenses/TensorFold) · [ByteHinge source and releases](https://github.com/Maharajahu/ByteHinge)
 
 ## Starting point: TensorFold
 
