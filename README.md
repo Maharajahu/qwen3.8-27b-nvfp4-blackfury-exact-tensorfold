@@ -1,7 +1,7 @@
 <h1 align="center">BLACKFURY Exact v1.0.6</h1>
 <p align="center"><strong>Qwen3.8-27B NVFP4 on one RTX 5090</strong><br>Windows x64 · TensorFold CUDA · DFlash2 · ByteHinge</p>
 
-<p align="center"><a href="https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/blackfury-exact-v1.0.6-windows-x64-sm120a.zip"><strong>Download Windows runtime</strong></a> · <a href="#run-on-windows">Quickstart</a> · <a href="docs/benchmarks-v1.0.6.md">Benchmarks and charts</a> · <a href="results/blackfury-v1.0.6/README.md">Measurement data</a> · <a href="https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/tag/v1.0.6">Release notes</a></p>
+<p align="center"><a href="https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/download/v1.0.6/blackfury-exact-v1.0.6-windows-x64-sm120a.zip"><strong>Download Windows runtime</strong></a> · <a href="#run-on-windows">Quickstart</a> · <a href="#performance-at-128k">Benchmarks</a> · <a href="#bytehinge-and-native-256k">ByteHinge and 256K</a> · <a href="#omp-agent-session">OMP session</a> · <a href="results/blackfury-v1.0.6/README.md">Measurement data</a> · <a href="https://github.com/Maharajahu/qwen3.8-27b-nvfp4-blackfury-exact-tensorfold/releases/tag/v1.0.6">Release notes</a></p>
 
 <p align="center"><img src="assets/blackfury-exact-logo.png" width="470" alt="BLACKFURY Exact"></p>
 
@@ -13,7 +13,7 @@ Each cold request processed 129,024 fresh input tokens and generated 2,048 token
 
 [![Animated cold 128K comparison of SQLite code and English prose on v1.0.2 and v1.0.6.](assets/blackfury-v1.0.6/motion/01-full-window.gif)](docs/benchmarks-v1.0.6.md#full-window-decode)
 
-[Open the still image in 4K](assets/blackfury-v1.0.6/01-full-window.png) · [Browse all nine animated charts](docs/benchmarks-v1.0.6.md)
+[Chart downloads in 4K, SVG and MP4, with source data and measurement notes](docs/benchmarks-v1.0.6.md)
 
 | v1.0.6 on one RTX 5090 | SQLite code | English prose |
 |---|---:|---:|
@@ -22,13 +22,37 @@ Each cold request processed 129,024 fresh input tokens and generated 2,048 token
 | Fresh prefill | 2,798.92 tok/s | 2,787.99 tok/s |
 | Time to first token | 46.13 s | 46.34 s |
 
-Workload length matters. Across six short prompts, code and prose decode both improved, while fresh prefill fell from 3,823.01 to 3,634.22 tok/s. In a separate 64K OMP coding session, median delivery over short client windows was 388.21 tok/s for code and 209.79 tok/s for prose. The [benchmark guide](docs/benchmarks-v1.0.6.md) shows the sample counts, timing boundaries and results for both releases.
+### Time to first token and visible answer speed
+
+[![Cold SQLite request at 128K. Prefill and time to first token for v1.0.2 and v1.0.6.](assets/blackfury-v1.0.6/motion/02-cold-sqlite.gif)](docs/benchmarks-v1.0.6.md#2-waiting-for-the-first-sqlite-token)
+
+[![Token counts, streaming duration and delivery rate for the visible SQLite and prose answers at 128K.](assets/blackfury-v1.0.6/motion/05-code-and-prose.gif)](docs/benchmarks-v1.0.6.md#5-timing-the-answer-the-user-sees)
+
+### How prompt length changes performance
+
+Across six short prompts, code and prose decode both improved. Fresh prefill fell from 3,823.01 to 3,634.22 tok/s on those prompts and improved on the long SQLite request.
+
+[![Code and prose decode speeds across six short prompts on both releases.](assets/blackfury-v1.0.6/motion/03-short-decode.gif)](docs/benchmarks-v1.0.6.md#3-decode-across-six-short-prompts)
+
+[![Fresh prefill throughput for short prompts and the long SQLite request on both releases.](assets/blackfury-v1.0.6/motion/04-fresh-prefill.gif)](docs/benchmarks-v1.0.6.md#4-prefill-by-prompt-length)
 
 ## ByteHinge and native 256K
 
 ByteHinge reduced the token embedding table from 2,425 MiB to 1,748 MiB, saving **677 MiB**. The GPU reconstructed all 248,320 rows byte for byte. Separately, 179 of 192 feed-forward scale banks reused existing storage.
 
+[![ByteHinge embedding-table compression and storage reuse across feed-forward scale banks.](assets/blackfury-v1.0.6/motion/06-bytehinge.gif)](docs/benchmarks-v1.0.6.md#6-what-bytehinge-compresses)
+
 The default window is 128K. With `--context 262144`, the same executable processed **260,096 fresh input tokens and 2,048 reasoning tokens** in a single stream, leaving **1.31 GiB** free at the lowest sampled point. Two attempts with the full ByteHinge profile disabled stopped at the memory admission check. [Memory measurements and admission budgets](docs/benchmarks-v1.0.6.md#memory-and-context)
+
+[![Native 256K run on one RTX 5090. Prompt size, generated tokens and available VRAM with ByteHinge.](assets/blackfury-v1.0.6/motion/07-native-256k.gif)](docs/benchmarks-v1.0.6.md#7-filling-the-native-256k-window)
+
+## OMP agent session
+
+At 64K, the agent built TraceLens, an offline timeline debugger, and tested it in Chromium. During generation, median delivery was **388.21 tok/s across 299 code samples** and **209.79 tok/s across 16 prose samples**. Each sample covered 0.45–1.4 seconds of client output.
+
+[![Distribution of code and prose streaming speeds during the TraceLens build.](assets/blackfury-v1.0.6/motion/08-omp-streaming.gif)](docs/benchmarks-v1.0.6.md#8-code-and-prose-during-the-tracelens-build)
+
+[![Context usage at each foreground request during the OMP session, with recorded compactions marked.](assets/blackfury-v1.0.6/motion/09-omp-timeline.gif)](docs/benchmarks-v1.0.6.md#9-context-use-over-the-session)
 
 ## Run on Windows
 
